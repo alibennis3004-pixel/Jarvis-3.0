@@ -1,0 +1,74 @@
+{
+  "name": "jarvis-ultimate-windows",
+  "version": "4.1.0",
+  "description": "J.A.R.V.I.S. 4.1 Ultimate — Speed & Smart Modes (Windows 11) propulsé par Google Gemini",
+  "main": "main.js",
+  "author": "J.A.R.V.I.S. Project",
+  "license": "MIT",
+  "scripts": {
+    "build:ui": "node ./node_modules/vite/bin/vite.js build --config ui/vite.config.electron.mjs",
+    "start": "node ./node_modules/electron/cli.js .",
+    "dev": "node ./node_modules/electron/cli.js . --dev",
+    "dist": "npm run build:ui && node ./node_modules/electron-builder/cli.js --win",
+    "test:core": "node ./tests/verify-core.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "sql.js": "^1.13.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.jarvis.ultimate.win11",
+    "productName": "JARVIS Ultimate",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "modules/**/*",
+      "dist-ui/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "${productName}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "JARVIS Ultimate",
+      "installerIcon": "assets/icon.png",
+      "uninstallerIcon": "assets/icon.png",
+      "artifactName": "JARVIS-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "JARVIS-Portable.exe"
+    }
+  }
+}
